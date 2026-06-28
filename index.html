@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowDesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#" aria-label="FlowDesk home">
+        <span class="brand-mark">F</span>
+        <span>FlowDesk</span>
+      </a>
+
+      <nav class="nav-list">
+        <button class="nav-item active" type="button">
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" type="button">
+          <span class="nav-icon" aria-hidden="true">☑</span>
+          <span>Tasks</span>
+        </button>
+        <button class="nav-item" type="button">
+          <span class="nav-icon" aria-hidden="true">◴</span>
+          <span>Schedule</span>
+        </button>
+        <button class="nav-item" type="button">
+          <span class="nav-icon" aria-hidden="true">◇</span>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-panel">
+        <p class="panel-label">Today</p>
+        <strong>6 focus blocks</strong>
+        <span>82% planned capacity</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Team workspace</p>
+          <h1>Project command center</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="searchInput" placeholder="Search tasks">
+          </label>
+          <button class="primary-button" type="button" id="addTaskBtn">+ Add task</button>
+        </div>
+      </header>
+
+      <section class="metrics-grid" aria-label="Project metrics">
+        <article class="metric-card accent-green">
+          <span>Open tasks</span>
+          <strong id="openTasks">12</strong>
+          <p>4 due this week</p>
+        </article>
+        <article class="metric-card accent-blue">
+          <span>In progress</span>
+          <strong>7</strong>
+          <p>3 waiting on review</p>
+        </article>
+        <article class="metric-card accent-coral">
+          <span>Completion</span>
+          <strong>68%</strong>
+          <p>12% ahead of plan</p>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="task-board">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Active sprint</p>
+              <h2>Priority tasks</h2>
+            </div>
+            <div class="filter-tabs" role="tablist" aria-label="Task filters">
+              <button class="tab active" type="button" data-filter="all">All</button>
+              <button class="tab" type="button" data-filter="design">Design</button>
+              <button class="tab" type="button" data-filter="dev">Dev</button>
+            </div>
+          </div>
+
+          <div class="task-list" id="taskList">
+            <article class="task-item" data-category="design">
+              <div class="task-status done" aria-hidden="true"></div>
+              <div>
+                <h3>Polish mobile navigation</h3>
+                <p>Refine tap targets, active states, and collapsed menu behavior.</p>
+              </div>
+              <span class="tag">Design</span>
+            </article>
+            <article class="task-item" data-category="dev">
+              <div class="task-status" aria-hidden="true"></div>
+              <div>
+                <h3>Build responsive card grid</h3>
+                <p>Use fluid columns so dashboards stay readable on small screens.</p>
+              </div>
+              <span class="tag">Dev</span>
+            </article>
+            <article class="task-item" data-category="dev">
+              <div class="task-status warning" aria-hidden="true"></div>
+              <div>
+                <h3>Add form validation</h3>
+                <p>Give instant feedback for empty fields and invalid email formats.</p>
+              </div>
+              <span class="tag">Dev</span>
+            </article>
+            <article class="task-item" data-category="design">
+              <div class="task-status" aria-hidden="true"></div>
+              <div>
+                <h3>Prepare accessibility pass</h3>
+                <p>Check contrast, focus rings, labels, and keyboard-only flows.</p>
+              </div>
+              <span class="tag">Design</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="insights-panel" aria-label="Project insights">
+          <div class="hero-visual">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80" alt="Team planning work around a desk">
+          </div>
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Next milestone</p>
+              <h2>Launch-ready UI</h2>
+            </div>
+            <strong>Friday</strong>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Interface build</span>
+              <strong>68%</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span></span>
+            </div>
+          </div>
+          <form class="quick-form" id="quickForm">
+            <label>
+              New task
+              <input type="text" id="taskTitle" placeholder="Example: Test tablet layout">
+            </label>
+            <label>
+              Category
+              <select id="taskCategory">
+                <option value="dev">Dev</option>
+                <option value="design">Design</option>
+              </select>
+            </label>
+            <button class="primary-button full" type="submit">Create task</button>
+          </form>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
