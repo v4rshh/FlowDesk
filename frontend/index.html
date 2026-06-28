@@ -66,12 +66,12 @@
         </article>
         <article class="metric-card accent-blue">
           <span>In progress</span>
-          <strong>7</strong>
+          <strong id="inProgressTasks">7</strong>
           <p>3 waiting on review</p>
         </article>
         <article class="metric-card accent-coral">
           <span>Completion</span>
-          <strong>68%</strong>
+          <strong id="completionRate">68%</strong>
           <p>12% ahead of plan</p>
         </article>
       </section>
@@ -140,10 +140,10 @@
           <div class="progress-wrap">
             <div class="progress-label">
               <span>Interface build</span>
-              <strong>68%</strong>
+              <strong id="progressPercent">68%</strong>
             </div>
             <div class="progress-track" aria-hidden="true">
-              <span></span>
+              <span id="progressBar"></span>
             </div>
           </div>
           <form class="quick-form" id="quickForm">

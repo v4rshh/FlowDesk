@@ -6,12 +6,26 @@ const taskTitle = document.querySelector("#taskTitle");
 const taskCategory = document.querySelector("#taskCategory");
 const addTaskBtn = document.querySelector("#addTaskBtn");
 const openTasks = document.querySelector("#openTasks");
+const inProgressTasks = document.querySelector("#inProgressTasks");
+const completionRate = document.querySelector("#completionRate");
+const progressPercent = document.querySelector("#progressPercent");
+const progressBar = document.querySelector("#progressBar");
 
 let currentFilter = "all";
 let tasks = [];
 
-function updateOpenTaskCount() {
-  openTasks.textContent = tasks.length;
+function updateMetrics() {
+  const total = tasks.length;
+  const doneTasks = tasks.filter((t) => t.status === "done").length;
+  const inProgress = tasks.filter((t) => t.status !== "done").length;
+
+  openTasks.textContent = inProgress;
+  if (inProgressTasks) inProgressTasks.textContent = inProgress;
+
+  const pct = total > 0 ? Math.round((doneTasks / total) * 100) : 0;
+  if (completionRate) completionRate.textContent = `${pct}%`;
+  if (progressPercent) progressPercent.textContent = `${pct}%`;
+  if (progressBar) progressBar.style.width = `${pct}%`;
 }
 
 function applyFilters() {
@@ -68,7 +82,7 @@ function createTaskElement(task) {
 
 function renderTasks() {
   taskList.replaceChildren(...tasks.map(createTaskElement));
-  updateOpenTaskCount();
+  updateMetrics();
   applyFilters();
 }
 
